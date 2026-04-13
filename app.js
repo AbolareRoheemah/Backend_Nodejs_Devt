@@ -7,7 +7,8 @@ const mongoose = require('mongoose');
 const productsRoutes = require('./api/routes/products');
 const ordersRoutes = require('./api/routes/orders');
 
-mongoose.connect('mongodb+srv://roheemahabo:' + process.env.MONGO_ATLAS_PW + '@cluster0.3sjct.mongodb.net/?appName=Cluster0')
+mongoose.connect('mongodb+srv://roheemahabo:' + process.env.MONGO_ATLAS_PW + '@cluster0.3sjct.mongodb.net/?appName=Cluster0');
+mongoose.Promise = global.Promise;
 
 app.use(morgan('dev'))
 app.use(bodyParser.urlencoded({ extended: false }))
