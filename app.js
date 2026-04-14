@@ -6,6 +6,7 @@ const mongoose = require('mongoose');
 
 const productsRoutes = require('./api/routes/products');
 const ordersRoutes = require('./api/routes/orders');
+const userRoutes = require("./api/routes/user");
 
 mongoose.connect('mongodb+srv://roheemahabo:' + process.env.MONGO_ATLAS_PW + '@cluster0.3sjct.mongodb.net/?appName=Cluster0');
 mongoose.Promise = global.Promise;
@@ -27,6 +28,7 @@ app.use((req, res, next) => {
 
 app.use('/products', productsRoutes)
 app.use('/orders', ordersRoutes)
+app.use('/user', userRoutes);
 
 app.use((req, res, next) => {
     const error = new Error('Not found');
